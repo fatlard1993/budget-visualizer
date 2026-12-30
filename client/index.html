@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<title>Budget</title>
+
+		<meta charset="UTF-8" />
+		<meta http-equiv="cleartype" content="on" />
+
+		<meta name="author" content="justfatlard" />
+		<meta name="description" content="What comes in, where it goes, and how the month flows" />
+
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
+		/>
+		<meta name="HandheldFriendly" content="true" />
+		<meta name="MobileOptimized" content="320" />
+
+		<meta name="mobile-web-app-capable" content="yes" />
+
+		<meta name="apple-mobile-web-app-title" content="Budget" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="application-name" content="Budget" />
+		<meta name="msapplication-tooltip" content="Budget" />
+		<meta name="msapplication-TileColor" content="#199e70" />
+
+		<meta name="theme-color" content="#199e70" />
+
+		<!-- The canvas is dark before the theme's script loads; without this the first paint is white -->
+		<style>
+			:root {
+				color-scheme: dark;
+			}
+
+			/* The charts' shared tooltip lives on the body, outside any component's styles */
+			.chartTooltip {
+				position: fixed;
+				z-index: 10;
+				display: none;
+				max-width: 280px;
+				padding: 8px 10px;
+				border-radius: 6px;
+				background: #262626;
+				box-shadow: 0 4px 16px rgb(0 0 0 / 0.5);
+				color: #f0efec;
+				font-size: 13px;
+				line-height: 1.45;
+				pointer-events: none;
+			}
+
+			.chartTooltip ul {
+				margin: 6px 0 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			.chartTooltip li {
+				display: flex;
+				justify-content: space-between;
+				gap: 16px;
+				font-variant-numeric: tabular-nums;
+			}
+		</style>
+
+		<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+		<script type="module" src="./index.js"></script>
+	</head>
+	<body></body>
+</html>

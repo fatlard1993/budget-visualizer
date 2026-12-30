@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Turned on with: git config core.hooksPath .githooks
+
+bun run --silent leaks

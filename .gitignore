@@ -1,0 +1,9 @@
+# build
+node_modules/
+build/
+
+.vscode
+
+# The database (the plan and every transaction) and the bank exports are private: never commit them
+data/*
+!data/budget.example.md

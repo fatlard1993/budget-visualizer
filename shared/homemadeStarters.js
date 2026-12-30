@@ -1,0 +1,442 @@
+// Needs to start from, each with the ways of meeting it: what the store sells and recipes to make it, and a pantry for
+// the recipes. The prices are rough warehouse-club ones from late 2026 (or from receipts), there to be replaced with
+// what you pay; a product's `finds` is the receipt names it is, so a starter can be offered beside what you buy
+
+/** Bulk staples: a package's size in its unit, its price, and what a cup of it weighs in ounces */
+export const STARTER_PANTRY = [
+	{ name: 'Elbow macaroni', size: 10, unit: 'lb', price: 12.99, cup: 4 },
+	{ name: 'Cheddar cheese powder', size: 1, unit: 'lb', price: 13.99, cup: 3.5 },
+	{ name: 'Nonfat dry milk', size: 4, unit: 'lb', price: 15.99, cup: 2.4 },
+	{ name: 'Long grain rice', size: 25, unit: 'lb', price: 19.99, cup: 6.5 },
+	{ name: 'Angel hair pasta', size: 6, unit: 'lb', price: 8.99, cup: 3.5 },
+	{ name: 'Chicken bouillon powder', size: 35, unit: 'oz', price: 9.99, cup: 5 },
+	{ name: 'Dried parsley', size: 1.5, unit: 'oz', price: 4.99, cup: 0.5 },
+	{ name: 'Onion powder', size: 20, unit: 'oz', price: 7.99, cup: 4 },
+	{ name: 'Garlic powder', size: 18, unit: 'oz', price: 7.99, cup: 5.5 },
+	{ name: 'All-purpose flour', size: 25, unit: 'lb', price: 13.99, cup: 4.25 },
+	{ name: 'Sugar', size: 25, unit: 'lb', price: 19.99, cup: 7 },
+	{ name: 'Baking powder', size: 10, unit: 'oz', price: 3.49, cup: 7.8 },
+	{ name: 'Salt', size: 26, unit: 'oz', price: 1.49, cup: 10.3 },
+	{ name: 'Eggs', size: 60, unit: 'each', price: 13.99, note: 'or your own hens' },
+	{ name: 'Vegetable oil', size: 1, unit: 'gal', price: 9.99 },
+	{ name: 'Milk', size: 1, unit: 'gal', price: 4.49 },
+	{ name: 'Rolled oats', size: 10, unit: 'lb', price: 9.99, cup: 3 },
+	{ name: 'Peanut butter', size: 80, unit: 'oz', price: 12.99, cup: 9 },
+	{ name: 'Honey', size: 5, unit: 'lb', price: 17.99, cup: 12 },
+	{ name: 'Chocolate chips', size: 72, unit: 'oz', price: 13.99, cup: 6 },
+	{ name: 'Chicken breast', size: 6, unit: 'lb', price: 23.94 },
+	{ name: 'Frozen mixed vegetables', size: 88, unit: 'oz', price: 8.99, cup: 4.5 },
+	{ name: 'Soy sauce', size: 64, unit: 'fl oz', price: 7.99 },
+	{ name: 'Paper towels', size: 12, unit: 'each', price: 22.99, note: 'rolls' },
+	{ name: 'Baby wash', size: 32, unit: 'fl oz', price: 8.99 },
+	{ name: 'Coconut oil', size: 84, unit: 'fl oz', price: 15.99 },
+	{ name: '91% isopropyl alcohol', size: 32, unit: 'fl oz', price: 4.29 },
+	{ name: 'Dish soap', size: 90, unit: 'fl oz', price: 9.99 },
+	{ name: 'Fels-Naptha bar soap', size: 1, unit: 'each', price: 1.79, note: 'a 5 oz bar' },
+	{ name: 'Washing soda', size: 55, unit: 'oz', price: 6.49, cup: 8 },
+	{ name: 'Borax', size: 65, unit: 'oz', price: 7.49, cup: 7 },
+	{ name: 'Citric acid', size: 2, unit: 'lb', price: 12.99, cup: 7 },
+	{ name: 'Kosher salt', size: 3, unit: 'lb', price: 3.49, cup: 5 },
+	{ name: 'Liquid castile soap', size: 32, unit: 'fl oz', price: 17.99 },
+	{ name: 'Quart zip bags', size: 150, unit: 'each', price: 13.88 },
+	{ name: 'Gallon freezer bags', size: 150, unit: 'each', price: 15.18 },
+	{ name: 'Sandwich bags', size: 300, unit: 'each', price: 11.99 },
+	{ name: 'Plastic wrap', size: 750, unit: 'each', price: 14.99, note: 'feet' },
+	{ name: 'Croissants', size: 12, unit: 'each', price: 6.99 },
+	{ name: 'English muffins', size: 12, unit: 'each', price: 5.49 },
+	{ name: 'Ground pork', size: 4, unit: 'lb', price: 11.96 },
+	{ name: 'Ground sage', size: 1.5, unit: 'oz', price: 5.99, cup: 1.5 },
+	{ name: 'Black pepper', size: 6, unit: 'oz', price: 6.49, cup: 4 },
+	{ name: 'American cheese slices', size: 64, unit: 'each', price: 10.99 },
+	{ name: 'Burrito tortillas', size: 20, unit: 'each', price: 6.99, note: '10 inch' },
+	{ name: 'Refried beans', size: 128, unit: 'oz', price: 11.99, cup: 9, note: 'eight 16 oz cans' },
+	{ name: 'Shredded Mexican cheese', size: 2.5, unit: 'lb', price: 10.99, cup: 4 },
+	{ name: 'Salsa', size: 38, unit: 'oz', price: 6.99, cup: 9 },
+	{ name: 'Shredded mozzarella', size: 2.5, unit: 'lb', price: 9.99, cup: 4 },
+	{ name: 'Instant yeast', size: 2, unit: 'lb', price: 5.99, cup: 5 },
+	{ name: 'Pizza sauce', size: 106, unit: 'oz', price: 8.99, cup: 9 },
+	{ name: 'Pepperoni', size: 24, unit: 'oz', price: 10.99 },
+	{ name: 'Layer feed', size: 50, unit: 'lb', price: 22 },
+	{ name: 'Oyster shell', size: 50, unit: 'lb', price: 20 },
+	{ name: 'Straw bales', size: 1, unit: 'each', price: 9 },
+	{ name: 'Grass hay', size: 2000, unit: 'lb', price: 410, note: 'by the ton' },
+	{ name: 'Loose minerals', size: 25, unit: 'lb', price: 35 },
+	{ name: 'Goat milk', size: 1, unit: 'gal', price: 0.75, note: 'what milking adds: grain on the stand; the does are fed either way' },
+	{ name: 'Mesophilic culture packets', size: 10, unit: 'each', price: 15 },
+	{ name: 'Liquid rennet', size: 2, unit: 'fl oz', price: 10 },
+	{ name: 'Pint deli containers', size: 48, unit: 'each', price: 12 },
+];
+
+/** Equipment the starter recipes take, at a rough price; mark what you own already and it costs nothing up front */
+export const STARTER_TOOLS = [
+	{
+		name: 'Chest freezer',
+		price: 230,
+		years: 15,
+		note: 'about 7 cubic feet; the freezer over the fridge holds a batch or two, not a month of them',
+	},
+	{ name: 'Chicks for 18 hens', price: 150, years: 3, note: 'about 12 chicks and brooder supplies, laying by fall; a hen lays well about three years' },
+	{
+		name: 'Farm stand',
+		price: 1000,
+		years: 10,
+		note: 'a small unattended stand with an honor box and a cooler; eggs sold at the farm need no license',
+	},
+	{ name: 'Bred Highland cow', price: 3500, years: 12, note: 'a single to breed later is about $2,000; milking starts once she calves' },
+	{ name: 'Stock trailer', price: 5000, years: 20, note: 'needed before any cows, for the vet and emergencies; the goats use it too' },
+	{ name: 'Milking pail and jars', price: 150, years: 10 },
+	{ name: 'Milk stand for the goats', price: 150, years: 15, note: 'the does milk once they kid, after the Boer buck in the fall' },
+];
+
+/**
+ * Needs and the ways of meeting them: `bought` the store's, each a price for `servings` units, and `made` recipes,
+ * or animals kept (`kind: 'raised'`: their output a week, its upkeep, and what an extra unit sells for). `perYear` is
+ * a pace to start from where receipts don't show one
+ */
+export const STARTERS = [
+	{
+		name: 'Mac and cheese',
+		unit: 'serving',
+		kind: 'Food',
+		bought: [{ name: 'Boxed mac and cheese', price: 12.99, servings: 30, finds: /MAC (&|AND) CHEESE|MAC ?N ?CHEESE|KRAFT|ANNIE/i, note: 'a 12-box pack, about 2.5 servings a box' }],
+		made: [
+			{
+				name: 'Mac and cheese kits',
+				makes: 12,
+				servings: 2.5,
+				minutes: 20,
+				ingredients: 'Each pack:\n2 cup elbow macaroni\n1/4 cup cheddar cheese powder\n2 tbsp nonfat dry milk\n1 quart zip bag',
+				steps: 'On the bag: boil the pasta 7 minutes and drain; stir in the powder with 2 tbsp butter and 1/4 cup milk.',
+				note: 'Cheese powder is most of the cost; bulk powder near $8 a pound brings it even with the box.',
+			},
+		],
+	},
+	{
+		name: 'Rice side',
+		unit: 'serving',
+		kind: 'Food',
+		bought: [{ name: 'Rice-a-Roni', price: 1.79, servings: 3, finds: /RICE ?A ?RONI|PILAF|RICE MIX/i }],
+		made: [
+			{
+				name: 'Rice pilaf mix',
+				makes: 12,
+				servings: 3,
+				minutes: 25,
+				ingredients:
+					'Each pack:\n3/4 cup long grain rice\n1/4 cup angel hair pasta, broken small\n1 tbsp chicken bouillon powder\n1 tsp dried parsley\n1/2 tsp onion powder\n1/4 tsp garlic powder\n1 quart zip bag',
+				steps: 'On the bag: brown the rice and pasta in 2 tbsp butter, add the seasoning and 2 1/4 cups water, cover and simmer 15 to 20 minutes.',
+			},
+		],
+	},
+	{
+		name: 'Muffins',
+		unit: 'muffin',
+		kind: 'Food',
+		bought: [{ name: 'Bakery muffins', price: 9.99, servings: 12, finds: /MUFFIN/i }],
+		made: [
+			{
+				name: 'Muffin mix',
+				makes: 6,
+				servings: 12,
+				minutes: 135,
+				ingredients:
+					'Each pack:\n2 cup all-purpose flour\n3/4 cup sugar\n2 tsp baking powder\n1/2 tsp salt\n1 quart zip bag\nWhen making:\n1 egg\n1/2 cup vegetable oil\n3/4 cup milk',
+				steps: 'On the bag: whisk in 1 egg, 1/2 cup oil and 3/4 cup milk, add berries or chips, bake at 400° for 18 to 20 minutes. Makes 12.',
+				note: 'The time is 15 minutes to bag six mixes and 20 minutes of baking for each.',
+			},
+		],
+	},
+	{
+		name: 'Snack bars',
+		unit: 'bar',
+		kind: 'Food',
+		bought: [{ name: 'Granola and fruit bars', price: 12.99, servings: 24, finds: /GRANOLA|FRT BAR|FRUIT BAR|SNACK BAR|PROTEIN BAR|CHEWY/i }],
+		made: [
+			{
+				name: 'Oat snack bars',
+				makes: 1,
+				servings: 16,
+				minutes: 20,
+				ingredients: '3 cup rolled oats\n1 cup peanut butter\n2/3 cup honey\n1/2 cup chocolate chips',
+				steps: 'Warm the peanut butter and honey, stir in the oats and chips, press into a 9×13 pan, chill and cut 16.',
+			},
+		],
+	},
+	{
+		name: 'Fried rice',
+		unit: 'serving',
+		kind: 'Food',
+		bought: [{ name: 'Frozen chicken fried rice', price: 12.99, servings: 17, finds: /FRD RICE|FRIED RICE/i }],
+		made: [
+			{
+				name: 'Freezer fried rice',
+				tools: ['Chest freezer'],
+				makes: 4,
+				servings: 3.5,
+				minutes: 50,
+				ingredients:
+					'3 cup long grain rice\n2 lb chicken breast\n4 cup frozen mixed vegetables\n6 eggs\n1/2 cup soy sauce\n3 tbsp vegetable oil\nEach pack:\n1 gallon freezer bag',
+				steps: 'Cook the rice a day ahead. Brown the chicken, scramble the eggs, toss everything with the soy sauce, cool, bag flat and freeze.',
+			},
+		],
+	},
+	{
+		name: 'Breakfast sandwiches',
+		unit: 'sandwich',
+		kind: 'Food',
+		bought: [{ name: 'Frozen croissant breakfast sandwiches', price: 14.89, servings: 12, finds: /JD CROISSANT|BREAKFAST SAND|BFST SAND|BRKFST|CROISSANT SAND|EGG ?MUFFIN/i }],
+		made: [
+			{
+				name: 'Croissant breakfast sandwiches',
+				tools: ['Chest freezer'],
+				makes: 12,
+				servings: 1,
+				minutes: 60,
+				ingredients:
+					'12 eggs\n1 1/2 lb ground pork\n1 tsp ground sage\n1 tsp salt\n1/2 tsp black pepper\n2 gallon freezer bags\nEach pack:\n1 croissant\n1 American cheese slice\n1 sandwich bag',
+				steps:
+					'Mix the pork with the sage, salt and pepper, press 12 thin patties and cook. Whisk the eggs into a greased sheet pan, bake at 350° for 12 to 15 minutes and cut 12. Build each sandwich (egg, patty, cheese), cool, bag, freeze flat. On the bag: unwrapped, air fryer 330° for 6 to 8 minutes, flipping halfway.',
+			},
+			{
+				name: 'English muffin breakfast sandwiches',
+				tools: ['Chest freezer'],
+				makes: 12,
+				servings: 1,
+				minutes: 60,
+				ingredients:
+					'12 eggs\n1 1/2 lb ground pork\n1 tsp ground sage\n1 tsp salt\n1/2 tsp black pepper\n2 gallon freezer bags\nEach pack:\n1 English muffin\n1 American cheese slice\n1 sandwich bag',
+				steps:
+					'As the croissant ones, on toasted English muffins. On the bag: unwrapped, air fryer 340° for 7 to 9 minutes, flipping halfway.',
+			},
+		],
+	},
+	{
+		name: 'Burritos',
+		unit: 'burrito',
+		kind: 'Food',
+		bought: [{ name: 'Frozen bean and cheese burritos', price: 11.49, servings: 12, finds: /BURRITO|BRRITO/i, note: 'a guess for a 12 pack of smaller ones than the recipe makes' }],
+		made: [
+			{
+				name: 'Freezer burritos',
+				tools: ['Chest freezer'],
+				makes: 12,
+				servings: 1,
+				minutes: 45,
+				ingredients: '1 cup long grain rice\nEach pack:\n1 burrito tortilla\n1/3 cup refried beans\n1/3 cup shredded Mexican cheese\n1 tbsp salsa\n1 sandwich bag',
+				steps:
+					'Cook the rice. Warm the tortillas so they fold, fill each with beans, rice, cheese and salsa, roll tight, cool, bag, freeze. On the bag: microwave 1 minute, then air fryer 380° for 5 to 6 minutes to crisp.',
+			},
+		],
+	},
+	{
+		name: 'Pizza',
+		unit: 'serving',
+		kind: 'Food',
+		bought: [{ name: 'Frozen pizza', price: 12.99, servings: 8, finds: /PIZZA|PZZA/i, note: 'a two-pizza pack of about 4 servings each' }],
+		made: [
+			{
+				name: 'Freezer personal pizzas',
+				tools: ['Chest freezer'],
+				makes: 8,
+				servings: 2,
+				minutes: 90,
+				ingredients:
+					'6 cup all-purpose flour\n2 1/4 tsp instant yeast\n2 tsp salt\n2 tbsp vegetable oil\n2 1/4 cup warm water\nEach pack:\n1/4 cup pizza sauce\n3/4 cup shredded mozzarella\n1/2 oz pepperoni\n3 plastic wrap',
+				steps:
+					'Knead the dough, rise an hour, cut 8 and press 7-inch rounds that fit the basket. Par-bake at 450° for 5 minutes, cool, top, wrap twice and freeze. On the wrap: unwrapped, air fryer 360° for 6 to 8 minutes.',
+			},
+		],
+	},
+	{
+		name: 'Baby wipes',
+		unit: 'wipe',
+		kind: 'Kids',
+		bought: [{ name: 'Disposable baby wipes', price: 21.79, servings: 900, finds: /BABY ?WIPE|HUGGIES ?WIPE|PAMPERS WIPE/i }],
+		made: [
+			{
+				name: 'Paper towel baby wipes',
+				makes: 2,
+				servings: 80,
+				minutes: 10,
+				ingredients: '1 paper towels\n2 cup water\n1 tbsp baby wash\n1 tbsp coconut oil',
+				steps: 'Cut the roll in half, pull out the cardboard, set each half in a lidded tub and pour half the solution over it.',
+				note: 'Reusable cloth wipes with the same solution cost less still.',
+			},
+		],
+	},
+	{
+		name: 'Disinfecting wipes',
+		unit: 'wipe',
+		kind: 'Cleaning',
+		bought: [{ name: 'Lysol and Clorox wipes', price: 20.59, servings: 425, finds: /LYSOL|CLOROX WIPE|DISINFECT/i }],
+		made: [
+			{
+				name: 'Alcohol wipes',
+				makes: 1,
+				servings: 80,
+				minutes: 10,
+				ingredients: '1 paper towels\n2 cup 91% isopropyl alcohol\n1/2 cup water\n1 tsp dish soap',
+				steps: 'Cut the roll to fit a lidded tub, pull out the cardboard, pour the solution over it.',
+				note: 'Two parts 91% alcohol to a half part water stays above the 70% it takes to disinfect; any weaker only cleans.',
+			},
+		],
+	},
+	{
+		name: 'Laundry',
+		unit: 'load',
+		kind: 'Cleaning',
+		bought: [
+			{ name: 'Arm & Hammer with OxiClean', price: 19.99, servings: 200, finds: /AHOXI|ARM ?& ?HAMMER|\d+ ?LDS\b/i },
+			{ name: 'Tide pods', price: 26.99, servings: 81, finds: /TIDE/i },
+			{ name: 'Kirkland Ultra Clean', price: 19.99, servings: 146, finds: /KS ULTRA|ULTRA CLEAN/i },
+		],
+		made: [
+			{
+				name: 'Laundry powder',
+				makes: 1,
+				servings: 48,
+				minutes: 15,
+				ingredients: '1 Fels-Naptha bar soap, grated fine\n1 cup washing soda\n1 cup borax',
+				steps: 'Grate the bar fine (a food processor does it in a minute), mix with the powders, keep in a lidded jar. 1 tablespoon a load, 2 for a heavy one.',
+				note: "It's soap, not detergent: in cold water or hard water it can leave residue, and some HE washer makers advise against it.",
+			},
+		],
+	},
+	{
+		name: 'Dishwasher',
+		unit: 'load',
+		kind: 'Cleaning',
+		bought: [
+			{ name: 'Cascade gel', price: 11.98, servings: 140, finds: /CASCADE/i, note: 'loads are a guess for a two-bottle pack; set them from the label' },
+			{ name: 'Kirkland dishwasher pacs', price: 13.99, servings: 115, finds: /KS DISH|DW PAC|DISH ?PAC|FINISH/i },
+		],
+		made: [
+			{
+				name: 'Dishwasher powder',
+				makes: 1,
+				servings: 48,
+				minutes: 10,
+				ingredients: '1 cup washing soda\n1 cup borax\n1/2 cup citric acid\n1/2 cup kosher salt',
+				steps: 'Mix and keep sealed (citric acid clumps in damp air). 1 tablespoon in the cup a load; white vinegar in the rinse aid keeps glasses clear.',
+				note: 'Hard water can leave a film.',
+			},
+		],
+	},
+	{
+		name: 'Dish soap',
+		unit: 'fl oz',
+		kind: 'Cleaning',
+		bought: [{ name: 'Dawn', price: 11.99, servings: 90, finds: /DAWN|DISH ?SOAP|DISH LIQ|PALMOLIVE/i }],
+		made: [
+			{
+				name: 'Castile dish soap',
+				makes: 1,
+				servings: 16,
+				minutes: 5,
+				ingredients: '1 cup liquid castile soap\n1 cup water\n1 tsp washing soda',
+				steps: 'Dissolve the washing soda in the warm water, stir in the soap, pour into a pump bottle.',
+				note: "It's weaker on grease than Dawn ounce for ounce, and castile leaves a film in hard water.",
+			},
+		],
+	},
+	{
+		name: 'Eggs',
+		unit: 'egg',
+		kind: 'Food',
+		group: 'Farm',
+		perYear: 1560,
+		note: 'About 2 1/2 dozen a week for the house, as the farm stand plan has it',
+		bought: [{ name: 'Store eggs', price: 13.99, servings: 60, finds: /\bEGGS\b|\dDZ EGG/i, note: 'five dozen' }],
+		made: [
+			{
+				name: 'The flock, eggs for the house',
+				kind: 'raised',
+				tools: ['Chicks for 18 hens'],
+				servings: 84,
+				minutes: 105,
+				yearly: 50,
+				sells: 0,
+				ingredients: '25 lb layer feed\n1 lb oyster shell\n1/4 straw bale',
+				note: 'About 18 hens laying around 7 dozen a week; a 50 lb bag lasts a dozen hens about three weeks. The extra given away or wasted.',
+			},
+			{
+				name: 'The flock, selling the extra',
+				kind: 'raised',
+				tools: ['Chicks for 18 hens', 'Farm stand'],
+				servings: 84,
+				minutes: 135,
+				yearly: 50,
+				sells: 0.38,
+				ingredients: '25 lb layer feed\n1 lb oyster shell\n1/4 straw bale',
+				note: 'The extra sold at the stand, about $5 to $6 a dozen, some $4.60 a dozen after cartons. Eggs sold at the farm straight to households need no license.',
+			},
+		],
+	},
+	{
+		name: 'Milk',
+		unit: 'gallon',
+		kind: 'Food',
+		group: 'Farm',
+		perYear: 156,
+		note: 'About 3 gallons a week for the house, as the cow plan has it',
+		bought: [{ name: 'Store whole milk', price: 6.39, servings: 2, finds: /^(KS )?(WHOLE|2%|1%|SKIM|NONFAT) MILK$/i, note: 'a two gallon pack' }],
+		made: [
+			{
+				name: 'Highland cow, milk for the house',
+				kind: 'raised',
+				tools: ['Bred Highland cow', 'Stock trailer', 'Milking pail and jars'],
+				servings: 7,
+				minutes: 210,
+				yearly: 200,
+				sells: 0,
+				ingredients: '100 lb grass hay\n1/2 lb loose minerals',
+				note: 'About 8 gallons a week while she milks, some 7 over a year with her dry months; 2 to 3 tons of winter hay, minerals and the vet. The cream for butter is extra, not counted.',
+			},
+			{
+				name: 'Highland cow, selling the extra',
+				kind: 'raised',
+				tools: ['Bred Highland cow', 'Stock trailer', 'Milking pail and jars', 'Farm stand'],
+				servings: 7,
+				minutes: 240,
+				yearly: 200,
+				sells: 10,
+				ingredients: '100 lb grass hay\n1/2 lb loose minerals',
+				note: "The extra sold raw at $10 to $15 a gallon, only if Washington's small-farm exemption holds (no more than 2 producing cows, sold straight to the buyer, not advertised); ask WSDA Food Safety, 360-902-1876.",
+			},
+		],
+	},
+	{
+		name: 'Cheese',
+		unit: 'lb',
+		kind: 'Food',
+		group: 'Farm',
+		perYear: 52,
+		note: 'A pound a week is a guess; set yours',
+		bought: [{ name: 'Store cheddar', price: 12.49, servings: 2, finds: /CHEDDAR|MEDIUM CHEES|PARMIGIANO|STRING CHEES/i }],
+		made: [
+			{
+				name: 'Chevre from the goats',
+				tools: ['Milk stand for the goats'],
+				makes: 3,
+				servings: 0.5,
+				minutes: 45,
+				ingredients: '1 gal goat milk\n1 mesophilic culture packet\n1/8 tsp liquid rennet\n1 tsp kosher salt\nEach pack:\n1 pint deli container',
+				steps: 'Warm the milk to 86°, stir in the culture and rennet, cover and leave 12 hours. Ladle into cheesecloth, hang 6 to 12 hours, salt, pack and chill.',
+				note: "The minutes count milking the gallon. A gallon makes about a pound and a half.",
+			},
+			{
+				name: 'Mozzarella from the goats',
+				tools: ['Milk stand for the goats'],
+				makes: 1,
+				servings: 1,
+				minutes: 50,
+				ingredients: '1 gal goat milk\n1 1/2 tsp citric acid\n1/4 tsp liquid rennet\n1 tsp kosher salt\n1 quart zip bag',
+				steps: 'Stir the citric acid into cold milk, warm to 90°, add the rennet, rest 5 minutes, cut the curd, heat to 105°, drain, then heat and stretch until glossy. Salt, ball and bag.',
+				note: 'The minutes count milking the gallon. Goat milk makes a softer curd than cow; about a pound a gallon.',
+			},
+		],
+	},
+];
+
+/** The starter whose store product a receipt item is, if one is */
+export const starterFor = name => STARTERS.find(starter => starter.bought.some(product => product.finds?.test(name ?? '')));
